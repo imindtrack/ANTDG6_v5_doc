@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>测试1</title>
+    <script src="https://unpkg.com/@antv/g6@5/dist/g6.min.js"></script>
+  </head>
+  <body>
+    <div id="container" style="width: 900px; height: 900px"></div>
+
+    <script>
+      const data = {
+        nodes: new Array(3).fill(0).map((item, index) => {
+          return { id: `node${index + 1}`, data: { label: `node${index}-label` }, style: { x: Math.random() * 900, y: Math.random() * 900 } };
+        }),
+        edges: [
+          { source: "node1", target: "node2" },
+          { source: "node2", target: "node3" },
+          { source: "node3", target: "node1" },
+        ],
+      };
+      console.log(data);
+      const graph = new G6.Graph({
+        container: "container",
+        data,
+      });
+      graph.render();
+    </script>
+  </body>
+</html>
